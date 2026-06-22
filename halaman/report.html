@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Laporan Inventaris</h2>
+    <a href="{{ url_for('report', export='csv') }}" class="btn btn-success">Export ke CSV</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Keterangan</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Total Seluruh Barang</td><td>{{ total_aset }} Unit</td></tr>
+                    <tr><td>Aset Baik</td><td>{{ total_baik }} Unit</td></tr>
+                    <tr><td>Aset Rusak</td><td>{{ total_rusak }} Unit</td></tr>
+                    <tr class="table-danger">
+                        <th class="text-danger">Persentase Kerusakan</th>
+                        <th class="text-danger">{{ "%.2f"|format(persentase_rusak) }}%</th>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

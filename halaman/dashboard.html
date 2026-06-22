@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Dashboard</h2>
+</div>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-md-4">
+        <div class="card metric-card border-primary-subtle">
+            <div class="card-body">
+                <h6 class="text-primary fw-bold">Total Aset</h6>
+                <h3 class="text-primary">{{ total_aset }} <small class="fs-6 text-muted">Unit</small></h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card metric-card border-success-subtle">
+            <div class="card-body">
+                <h6 class="text-success fw-bold">Aset Baik</h6>
+                <h3 class="text-success">{{ total_baik }} <small class="fs-6 text-muted">Unit</small></h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card metric-card border-danger-subtle">
+            <div class="card-body">
+                <h6 class="text-danger fw-bold">Aset Rusak</h6>
+                <h3 class="text-danger">{{ total_rusak }} <small class="fs-6 text-muted">Unit</small></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card chart-card">
+            <div class="card-header bg-white text-center">
+                <h5 class="fw-bold mb-0">Statistik Kondisi Aset</h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-wrap">
+                    <canvas id="assetChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('assetChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Aset Baik', 'Aset Rusak'],
+            datasets: [{
+                label: 'Jumlah Aset (Unit)',
+                data: [{{ total_baik }}, {{ total_rusak }}],
+                backgroundColor: [
+                    'rgba(25, 135, 84, 0.82)',
+                    'rgba(220, 53, 69, 0.82)'
+                ],
+                borderColor: [
+                    '#198754',
+                    '#dc3545'
+                ],
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(15, 23, 42, 0.06)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

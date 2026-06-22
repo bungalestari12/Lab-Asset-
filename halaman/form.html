@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">{{ action }} Data Aset</h2>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nama Barang</label>
+                <input type="text" name="nama_barang" class="form-control" value="{{ asset.nama_barang if asset else '' }}" {% if session.get('role') != 'Admin' %}readonly{% endif %} required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
+                <input type="text" name="kategori" class="form-control" value="{{ asset.kategori if asset else '' }}" {% if session.get('role') != 'Admin' %}readonly{% endif %} required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Jumlah Total</label>
+                <input type="number" name="jumlah_total" class="form-control" value="{{ asset.jumlah_total if asset else '' }}" required>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Kondisi Baik</label>
+                    <input type="number" name="kondisi_baik" class="form-control" value="{{ asset.kondisi_baik if asset else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Kondisi Rusak</label>
+                    <input type="number" name="kondisi_rusak" class="form-control" value="{{ asset.kondisi_rusak if asset else '' }}" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Lokasi Penyimpanan</label>
+                <input type="text" name="lokasi" class="form-control" value="{{ asset.lokasi if asset else '' }}" required>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                <a href="{{ url_for('assets') }}" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Daftar Data Aset</h2>
+    {% if session.get('role') == 'Admin' %}
+    <a href="{{ url_for('add') }}" class="btn btn-success">+ Tambah Aset</a>
+    {% endif %}
+</div>
+
+<form method="GET" class="search-form mb-4 d-flex align-items-center">
+    <input type="text" name="search" class="form-control" placeholder="Cari berdasarkan nama atau lokasi..." value="{{ search_query }}">
+    <button type="submit" class="btn btn-primary">Cari</button>
+</form>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Barang</th>
+                        <th>Kategori</th>
+                        <th>Total</th>
+                        <th>Baik</th>
+                        <th>Rusak</th>
+                        <th>Lokasi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in assets %}
+                    <tr>
+                        <td>{{ a.id }}</td>
+                        <td>{{ a.nama_barang }}</td>
+                        <td>{{ a.kategori }}</td>
+                        <td>{{ a.jumlah_total }}</td>
+                        <td>{{ a.kondisi_baik }}</td>
+                        <td>{{ a.kondisi_rusak }}</td>
+                        <td>{{ a.lokasi }}</td>
+                        <td>
+                            <a href="{{ url_for('edit', id=a.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            {% if session.get('role') == 'Admin' %}
+                            <a href="{{ url_for('delete', id=a.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus data? (Y/T)')">Hapus</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="text-center py-4">Tidak ada data ditemukan.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
